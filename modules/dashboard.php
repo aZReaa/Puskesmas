@@ -19,11 +19,11 @@ return;
                 <p class="page-kicker">Pemantauan Layanan</p>
                 <h2 class="page-title">Dashboard Bidan</h2>
                 <p class="page-note">Ringkasan ini menampilkan status layanan ibu hamil, pengingat jadwal kunjungan ANC, dan pengingat imunisasi yang perlu ditindaklanjuti.</p>
-            </div>
+                </div>
             <div class="page-tools">
                 <a class="button-link secondary" href="<?= e(route('patients')) ?>">Kelola Data Ibu Hamil</a>
                 <a class="button-link secondary" href="<?= e(route('reports')) ?>">Buka Laporan</a>
-            </div>
+                </div>
         </div>
     </article>
 
@@ -48,11 +48,12 @@ return;
                 <div>
                     <p class="eyebrow">Pemantauan</p>
                     <h2>Pengingat Kunjungan ANC</h2>
-                </div>
+                    </div>
                 <a class="button-link secondary" href="<?= e(route('patients')) ?>">Kelola Data Pasien</a>
-            </div>
+                </div>
             <?php if ($reminders): ?>
-                <table>
+                <div class="table-responsive">
+                    <table class="table">
                     <thead>
                         <tr>
                             <th>Nama Ibu Hamil</th>
@@ -72,7 +73,8 @@ return;
                         </tr>
                     <?php endforeach; ?>
                     </tbody>
-                </table>
+                    </table>
+                </div>
             <?php else: ?>
                 <div class="empty-state">Belum ada jadwal kunjungan yang mendekati batas waktu pemantauan.</div>
             <?php endif; ?>
@@ -83,11 +85,12 @@ return;
                 <div>
                     <p class="eyebrow">Pemantauan Imunisasi</p>
                     <h2>Pengingat Imunisasi</h2>
-                </div>
+                    </div>
                 <a class="button-link secondary" href="<?= e(route('patients')) ?>">Perbarui Data Imunisasi</a>
-            </div>
+                </div>
             <?php if ($immunizationReminders): ?>
-                <table>
+                <div class="table-responsive">
+                    <table class="table">
                     <thead>
                         <tr>
                             <th>Nama Ibu Hamil</th>
@@ -107,7 +110,8 @@ return;
                         </tr>
                     <?php endforeach; ?>
                     </tbody>
-                </table>
+                    </table>
+                </div>
             <?php else: ?>
                 <div class="empty-state">Belum ada jadwal imunisasi yang mendekati batas waktu pemantauan.</div>
             <?php endif; ?>
@@ -120,11 +124,12 @@ return;
                 <div>
                     <p class="eyebrow">Kegiatan Terbaru</p>
                     <h2>Kunjungan ANC Terakhir</h2>
-                </div>
+                    </div>
                 <a class="button-link secondary" href="<?= e(route('reports')) ?>">Buka Laporan</a>
-            </div>
+                </div>
             <?php if ($recentVisits): ?>
-                <table>
+                <div class="table-responsive">
+                    <table class="table">
                     <thead>
                         <tr>
                             <th>Nama</th>
@@ -141,7 +146,8 @@ return;
                         </tr>
                     <?php endforeach; ?>
                     </tbody>
-                </table>
+                    </table>
+                </div>
             <?php else: ?>
                 <div class="empty-state">Belum ada data kunjungan ANC yang tercatat.</div>
             <?php endif; ?>

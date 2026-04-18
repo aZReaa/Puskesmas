@@ -72,7 +72,8 @@ return;
             </div>
         </div>
         <?php if ($visits): ?>
-            <table>
+            <div class="table-responsive">
+                <table class="table">
                 <thead>
                     <tr>
                         <th>Tanggal</th>
@@ -97,7 +98,8 @@ return;
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
-            </table>
+                </table>
+            </div>
         <?php else: ?>
             <div class="empty-state">Belum ada riwayat kunjungan ANC untuk pasien ini.</div>
         <?php endif; ?>

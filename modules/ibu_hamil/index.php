@@ -50,7 +50,8 @@ return;
 
     <article class="table-panel">
         <?php if ($patients): ?>
-            <table>
+            <div class="table-responsive">
+                <table class="table">
                 <thead>
                     <tr>
                         <th>Identitas</th>
@@ -92,7 +93,8 @@ return;
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
-            </table>
+                </table>
+            </div>
         <?php else: ?>
             <div class="empty-state">Belum ada data ibu hamil yang sesuai dengan pencarian.</div>
         <?php endif; ?>
