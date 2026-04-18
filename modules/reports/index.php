@@ -50,7 +50,8 @@ return;
             </div>
         </div>
         <?php if ($rows): ?>
-            <table>
+            <div class="table-responsive">
+                <table class="table">
                 <thead>
                     <tr>
                         <th>Tanggal</th>
@@ -75,7 +76,8 @@ return;
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
-            </table>
+                </table>
+            </div>
         <?php else: ?>
             <div class="empty-state">Tidak ada data kunjungan ANC pada periode yang dipilih.</div>
         <?php endif; ?>

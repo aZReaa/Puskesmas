@@ -53,7 +53,8 @@ return;
         <p class="eyebrow">Riwayat Pemeriksaan</p>
         <h2>Riwayat Kunjungan ANC</h2>
         <?php if ($visits): ?>
-            <table>
+            <div class="table-responsive">
+                <table class="table">
                 <thead>
                     <tr>
                         <th>Tanggal</th>
@@ -74,7 +75,8 @@ return;
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
-            </table>
+                </table>
+            </div>
         <?php else: ?>
             <div class="empty-state">Belum ada riwayat pemeriksaan yang dapat ditampilkan.</div>
         <?php endif; ?>
