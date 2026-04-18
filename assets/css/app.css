@@ -938,3 +938,28 @@ textarea {
         animation: none;
     }
 }
+
+/* UX Enhancement: Required Field Indicators */
+.field:has(input[required]) label::after,
+.field:has(select[required]) label::after,
+.field:has(textarea[required]) label::after {
+    content: " *";
+    color: var(--danger);
+    font-weight: bold;
+}
+
+/* UX Enhancement: Improved Focus Visibility */
+a:focus-visible,
+button:focus-visible,
+.button-link:focus-visible,
+.text-link:focus-visible {
+    outline: 2px solid var(--primary-strong);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+}
+
+.button:focus-visible,
+button:focus-visible,
+.button-link:focus-visible {
+    border-radius: 999px;
+}
