@@ -53,11 +53,11 @@ return;
             <div class="form-grid">
                 <div class="field full">
                     <label for="username">Username</label>
-                    <input id="username" name="username" type="text" value="<?= e((string) old('username')) ?>" required>
+                    <input id="username" name="username" type="text" value="<?= e((string) old('username')) ?>" autocomplete="username" required>
                 </div>
                 <div class="field full">
                     <label for="password">Password</label>
-                    <input id="password" name="password" type="password" required>
+                    <input id="password" name="password" type="password" autocomplete="current-password" required>
                 </div>
             </div>
             <div class="form-actions spaced-top">
