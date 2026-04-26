@@ -85,7 +85,7 @@ return;
                                 <form method="post" class="inline">
                                     <input type="hidden" name="action" value="toggle_status">
                                     <input type="hidden" name="patient_id" value="<?= e((string) $patient['id']) ?>">
-                                    <button type="submit" class="warn"><?= e($patient['is_active'] ? 'Nonaktifkan' : 'Aktifkan') ?></button>
+                                    <button type="submit" class="warn" onclick="return confirm('Apakah Anda yakin ingin <?= $patient['is_active'] ? 'menonaktifkan' : 'mengaktifkan' ?> data pasien ini?');"><?= e($patient['is_active'] ? 'Nonaktifkan' : 'Aktifkan') ?></button>
                                 </form>
                             </div>
                         </td>
