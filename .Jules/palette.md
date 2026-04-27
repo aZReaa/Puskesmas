@@ -1,0 +1,3 @@
+## 2026-04-27 - [Navigation State Accessibility]
+**Learning:** Using purely visual indicators (like a CSS `is-active` class) to denote active navigation links leaves screen reader users unaware of their current context within the site navigation. Adding `aria-current="page"` explicitly communicates the active state to assistive technologies, making the navigation fully understandable and accessible.
+**Action:** Always inject `aria-current="page"` dynamically on the active navigation link alongside any visual CSS active classes.
