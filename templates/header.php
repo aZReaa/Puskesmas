@@ -9,6 +9,10 @@ $currentPage = $_GET['page'] ?? 'home';
 $navClass = static function (array $pages) use ($currentPage): string {
     return in_array($currentPage, $pages, true) ? 'is-active' : '';
 };
+
+$ariaCurrent = static function (array $pages) use ($currentPage): string {
+    return in_array($currentPage, $pages, true) ? 'aria-current="page"' : '';
+};
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -37,13 +41,13 @@ $navClass = static function (array $pages) use ($currentPage): string {
             </div>
         </div>
         <nav class="main-nav">
-            <a class="<?= e($navClass(['home'])) ?>" href="<?= e(route('home')) ?>">Beranda</a>
+            <a class="<?= e($navClass(['home'])) ?>" <?= $ariaCurrent(['home']) ?> href="<?= e(route('home')) ?>">Beranda</a>
             <?php if ($user && $user['role'] === 'bidan'): ?>
-                <a class="<?= e($navClass(['dashboard'])) ?>" href="<?= e(route('dashboard')) ?>">Dashboard Bidan</a>
-                <a class="<?= e($navClass(['patients', 'patient-form', 'patient-view', 'anc-form'])) ?>" href="<?= e(route('patients')) ?>">Data Ibu Hamil</a>
-                <a class="<?= e($navClass(['reports'])) ?>" href="<?= e(route('reports')) ?>">Laporan</a>
+                <a class="<?= e($navClass(['dashboard'])) ?>" <?= $ariaCurrent(['dashboard']) ?> href="<?= e(route('dashboard')) ?>">Dashboard Bidan</a>
+                <a class="<?= e($navClass(['patients', 'patient-form', 'patient-view', 'anc-form'])) ?>" <?= $ariaCurrent(['patients', 'patient-form', 'patient-view', 'anc-form']) ?> href="<?= e(route('patients')) ?>">Data Ibu Hamil</a>
+                <a class="<?= e($navClass(['reports'])) ?>" <?= $ariaCurrent(['reports']) ?> href="<?= e(route('reports')) ?>">Laporan</a>
             <?php elseif ($user && $user['role'] === 'ibu_hamil'): ?>
-                <a class="<?= e($navClass(['portal'])) ?>" href="<?= e(route('portal')) ?>">Portal Ibu Hamil</a>
+                <a class="<?= e($navClass(['portal'])) ?>" <?= $ariaCurrent(['portal']) ?> href="<?= e(route('portal')) ?>">Portal Ibu Hamil</a>
             <?php endif; ?>
             <div class="nav-spacer"></div>
             <?php if ($user): ?>
