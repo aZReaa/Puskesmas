@@ -1,0 +1,3 @@
+## 2024-05-15 - [Manage aria-current in PHP Navigation]
+**Learning:** In native server-rendered PHP apps where active navigation states are styled via simple CSS classes (like `is-active`), screen readers completely miss this visual cue. It is critical to manually inject `aria-current="page"` into the active link tag to communicate the current page state to assistive technologies.
+**Action:** Always include an `$ariaCurrent` helper function alongside CSS class toggles in server-rendered navigation blocks to output `aria-current="page"`. Add `aria-label` to the wrapper `<nav>` to define its purpose.
