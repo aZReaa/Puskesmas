@@ -1,0 +1,3 @@
+## 2024-05-02 - Contextual Call-to-Actions in Empty States
+**Learning:** Purely text-based empty states force users to hunt for primary actions (e.g., scrolling to the top right header tools), increasing cognitive load and interaction cost.
+**Action:** When defining an empty state container (`.empty-state`), always bundle it with a contextual CTA button (e.g., `a.button-link`) inside a `<div class="spaced-top">`. This establishes a consistent, localized UX pattern for recovery paths or next steps directly within the empty space.
