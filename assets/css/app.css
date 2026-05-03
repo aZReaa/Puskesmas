@@ -938,3 +938,11 @@ textarea {
         animation: none;
     }
 }
+
+/* UX Enhancement: Required Field Indicators */
+.field:has(input[required]) label::after,
+.field:has(select[required]) label::after,
+.field:has(textarea[required]) label::after {
+    content: " *";
+    color: var(--danger);
+}
