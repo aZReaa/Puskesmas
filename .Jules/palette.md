@@ -1,0 +1,3 @@
+## 2024-05-05 - Accessible Flash Messages
+**Learning:** Native PHP session-based flash messages typically lack screen-reader focus when a page reloads to show an error (e.g., login failure). They need explicit ARIA roles to be announced automatically.
+**Action:** Always verify if global flash message containers in server-rendered templates (like `header.php`) have `role="alert"` or `aria-live="assertive"`, as these are critical for conveying transient feedback like login errors.

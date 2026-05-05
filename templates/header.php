@@ -57,7 +57,7 @@ $navClass = static function (array $pages) use ($currentPage): string {
 
     <main class="content-area">
         <?php if ($flash): ?>
-            <div class="alert <?= e($flash['type']) ?>">
+            <div class="alert <?= e($flash['type']) ?>" role="alert" aria-live="assertive">
                 <?= e($flash['message']) ?>
             </div>
         <?php endif; ?>
