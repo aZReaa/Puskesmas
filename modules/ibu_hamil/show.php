@@ -99,7 +99,12 @@ return;
                 </tbody>
             </table>
         <?php else: ?>
-            <div class="empty-state">Belum ada riwayat kunjungan ANC untuk pasien ini.</div>
+            <div class="empty-state">
+                <p class="meta-subtext" style="color: inherit">Belum ada riwayat kunjungan ANC untuk pasien ini.</p>
+                <div class="spaced-top-sm">
+                    <a class="button-link secondary" href="<?= e(route('anc-form', ['patient_id' => $patient['id']])) ?>">Tambah Kunjungan ANC</a>
+                </div>
+            </div>
         <?php endif; ?>
     </article>
 </section>
