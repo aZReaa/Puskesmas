@@ -1,0 +1,3 @@
+## 2024-03-24 - Actionable Empty States
+**Learning:** Empty states are not just for indicating lack of data; they represent an opportunity to guide users on next steps. Dead-end empty states disrupt the user flow and force them to hunt for primary actions like "Add" or "Clear Filter" at the top of the page.
+**Action:** When implementing empty states, always consider the user's intent and include a direct call-to-action (CTA) button to create new items or reset restrictive filters, keeping the user journey continuous.
