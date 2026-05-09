@@ -94,7 +94,14 @@ return;
                 </tbody>
             </table>
         <?php else: ?>
-            <div class="empty-state">Belum ada data ibu hamil yang sesuai dengan pencarian.</div>
+            <div class="empty-state">
+                <p>Belum ada data ibu hamil yang sesuai dengan pencarian.</p>
+                <?php if ($keyword): ?>
+                    <a class="button-link secondary spaced-top-sm" href="<?= e(route('patients')) ?>">Reset Pencarian</a>
+                <?php else: ?>
+                    <a class="button-link secondary spaced-top-sm" href="<?= e(route('patient-form')) ?>">Tambah Data Ibu Hamil</a>
+                <?php endif; ?>
+            </div>
         <?php endif; ?>
     </article>
 </section>
