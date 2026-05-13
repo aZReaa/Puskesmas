@@ -97,6 +97,7 @@ return;
                 <p class="page-kicker">Form Pendataan</p>
                 <h2 class="page-title"><?= e($patient ? 'Ubah Data Ibu Hamil' : 'Tambah Data Ibu Hamil') ?></h2>
                 <p class="page-note">Lengkapi identitas pasien, status layanan, data kehamilan, dan pengaturan akun portal ibu hamil.</p>
+                <p class="muted" style="margin-top: 8px; font-size: 0.9em;">Tanda <span style="color: var(--danger);" aria-hidden="true">*</span> menunjukkan kolom wajib diisi.</p>
             </div>
             <div class="page-tools">
                 <a class="button-link secondary" href="<?= e(route('patients')) ?>">Kembali ke Data Ibu Hamil</a>
@@ -111,31 +112,31 @@ return;
                 <h3 class="form-section-title">Identitas Ibu Hamil</h3>
             </div>
             <div class="field">
-                <label for="nik">NIK</label>
+                <label for="nik">NIK <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <input id="nik" name="nik" type="text" value="<?= e((string) old('nik', $patient['nik'] ?? '')) ?>" required>
             </div>
             <div class="field">
-                <label for="no_kk">Nomor KK</label>
+                <label for="no_kk">Nomor KK <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <input id="no_kk" name="no_kk" type="text" value="<?= e((string) old('no_kk', $patient['no_kk'] ?? '')) ?>" required>
             </div>
             <div class="field">
-                <label for="nama_lengkap">Nama Lengkap</label>
+                <label for="nama_lengkap">Nama Lengkap <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <input id="nama_lengkap" name="nama_lengkap" type="text" value="<?= e((string) old('nama_lengkap', $patient['nama_lengkap'] ?? '')) ?>" required>
             </div>
             <div class="field">
-                <label for="tempat_lahir">Tempat Lahir</label>
+                <label for="tempat_lahir">Tempat Lahir <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <input id="tempat_lahir" name="tempat_lahir" type="text" value="<?= e((string) old('tempat_lahir', $patient['tempat_lahir'] ?? '')) ?>" required>
             </div>
             <div class="field">
-                <label for="tanggal_lahir">Tanggal Lahir</label>
+                <label for="tanggal_lahir">Tanggal Lahir <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <input id="tanggal_lahir" name="tanggal_lahir" type="date" value="<?= e((string) old('tanggal_lahir', $patient['tanggal_lahir'] ?? '')) ?>" required>
             </div>
             <div class="field">
-                <label for="no_hp">Nomor Telepon</label>
+                <label for="no_hp">Nomor Telepon <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <input id="no_hp" name="no_hp" type="text" value="<?= e((string) old('no_hp', $patient['no_hp'] ?? '')) ?>" required>
             </div>
             <div class="field">
-                <label for="golongan_darah">Golongan Darah</label>
+                <label for="golongan_darah">Golongan Darah <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <select id="golongan_darah" name="golongan_darah" required>
                     <?php $selectedBlood = (string) old('golongan_darah', $patient['golongan_darah'] ?? ''); ?>
                     <?php foreach (['A', 'B', 'AB', 'O'] as $blood): ?>
@@ -144,11 +145,11 @@ return;
                 </select>
             </div>
             <div class="field">
-                <label for="status_pernikahan">Status Pernikahan</label>
+                <label for="status_pernikahan">Status Pernikahan <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <input id="status_pernikahan" name="status_pernikahan" type="text" value="<?= e((string) old('status_pernikahan', $patient['status_pernikahan'] ?? '')) ?>" required>
             </div>
             <div class="field">
-                <label for="pekerjaan">Pekerjaan</label>
+                <label for="pekerjaan">Pekerjaan <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <input id="pekerjaan" name="pekerjaan" type="text" value="<?= e((string) old('pekerjaan', $patient['pekerjaan'] ?? '')) ?>" required>
             </div>
             <div class="field">
@@ -187,7 +188,7 @@ return;
                 <textarea id="catatan_imunisasi" name="catatan_imunisasi"><?= e((string) old('catatan_imunisasi', $patient['catatan_imunisasi'] ?? '')) ?></textarea>
             </div>
             <div class="field full">
-                <label for="alamat">Alamat</label>
+                <label for="alamat">Alamat <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <textarea id="alamat" name="alamat" required><?= e((string) old('alamat', $patient['alamat'] ?? '')) ?></textarea>
             </div>
             <div class="field full">
