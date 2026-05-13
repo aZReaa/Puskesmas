@@ -69,6 +69,7 @@ return;
                 <p class="page-kicker">Pemeriksaan Antenatal Care</p>
                 <h2 class="page-title"><?= e($visit ? 'Ubah Kunjungan ANC' : 'Tambah Kunjungan ANC') ?></h2>
                 <p class="page-note">Pasien: <?= e($patient['nama_lengkap']) ?></p>
+                <p class="muted" style="margin-top: 8px; font-size: 0.9em;">Tanda <span style="color: var(--danger);" aria-hidden="true">*</span> menunjukkan kolom wajib diisi.</p>
             </div>
             <div class="page-tools">
                 <a class="button-link secondary" href="<?= e(route('patient-view', ['id' => $patient['id']])) ?>">Kembali ke Detail Pasien</a>
@@ -80,7 +81,7 @@ return;
     <form method="post">
         <div class="form-grid">
             <div class="field">
-                <label for="tanggal_kunjungan">Tanggal Kunjungan</label>
+                <label for="tanggal_kunjungan">Tanggal Kunjungan <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <input id="tanggal_kunjungan" name="tanggal_kunjungan" type="date" value="<?= e((string) old('tanggal_kunjungan', $visit['tanggal_kunjungan'] ?? date('Y-m-d'))) ?>" required>
             </div>
             <div class="field">
@@ -88,7 +89,7 @@ return;
                 <input id="usia_kehamilan_minggu" name="usia_kehamilan_minggu" type="number" min="1" value="<?= e((string) old('usia_kehamilan_minggu', $visit['usia_kehamilan_minggu'] ?? '')) ?>">
             </div>
             <div class="field">
-                <label for="tekanan_darah">Tekanan Darah</label>
+                <label for="tekanan_darah">Tekanan Darah <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <input id="tekanan_darah" name="tekanan_darah" type="text" value="<?= e((string) old('tekanan_darah', $visit['tekanan_darah'] ?? '')) ?>" required>
             </div>
             <div class="field">
@@ -96,23 +97,23 @@ return;
                 <input id="berat_badan" name="berat_badan" type="number" step="0.01" min="1" value="<?= e((string) old('berat_badan', $visit['berat_badan'] ?? '')) ?>">
             </div>
             <div class="field">
-                <label for="tinggi_fundus">Tinggi Fundus</label>
+                <label for="tinggi_fundus">Tinggi Fundus <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <input id="tinggi_fundus" name="tinggi_fundus" type="text" value="<?= e((string) old('tinggi_fundus', $visit['tinggi_fundus'] ?? '')) ?>" required>
             </div>
             <div class="field">
-                <label for="detak_jantung_janin">Detak Jantung Janin</label>
+                <label for="detak_jantung_janin">Detak Jantung Janin <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <input id="detak_jantung_janin" name="detak_jantung_janin" type="text" value="<?= e((string) old('detak_jantung_janin', $visit['detak_jantung_janin'] ?? '')) ?>" required>
             </div>
             <div class="field full">
-                <label for="keluhan">Keluhan</label>
+                <label for="keluhan">Keluhan <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <textarea id="keluhan" name="keluhan" required><?= e((string) old('keluhan', $visit['keluhan'] ?? '')) ?></textarea>
             </div>
             <div class="field full">
-                <label for="tindakan">Tindakan</label>
+                <label for="tindakan">Tindakan <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <textarea id="tindakan" name="tindakan" required><?= e((string) old('tindakan', $visit['tindakan'] ?? '')) ?></textarea>
             </div>
             <div class="field full">
-                <label for="catatan">Catatan</label>
+                <label for="catatan">Catatan <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                 <textarea id="catatan" name="catatan" required><?= e((string) old('catatan', $visit['catatan'] ?? '')) ?></textarea>
             </div>
             <div class="field">

@@ -52,11 +52,11 @@ return;
         <form method="post">
             <div class="form-grid">
                 <div class="field full">
-                    <label for="username">Username</label>
+                    <label for="username">Username <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                     <input id="username" name="username" type="text" value="<?= e((string) old('username')) ?>" required>
                 </div>
                 <div class="field full">
-                    <label for="password">Password</label>
+                    <label for="password">Password <span style="color: var(--danger);" aria-hidden="true" title="Wajib diisi">*</span></label>
                     <input id="password" name="password" type="password" required>
                 </div>
             </div>
