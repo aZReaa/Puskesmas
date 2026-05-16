@@ -85,7 +85,8 @@ return;
                                 <form method="post" class="inline">
                                     <input type="hidden" name="action" value="toggle_status">
                                     <input type="hidden" name="patient_id" value="<?= e((string) $patient['id']) ?>">
-                                    <button type="submit" class="warn"><?= e($patient['is_active'] ? 'Nonaktifkan' : 'Aktifkan') ?></button>
+                                    <?php $confirmMsg = $patient['is_active'] ? 'Apakah Anda yakin ingin menonaktifkan data ibu hamil ini?' : 'Apakah Anda yakin ingin mengaktifkan data ibu hamil ini?'; ?>
+                                    <button type="submit" class="warn" onclick="return confirm(<?= e(json_encode($confirmMsg)) ?>)"><?= e($patient['is_active'] ? 'Nonaktifkan' : 'Aktifkan') ?></button>
                                 </form>
                             </div>
                         </td>
