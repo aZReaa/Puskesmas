@@ -82,10 +82,16 @@ return;
                             <div class="table-actions">
                                 <a class="button-link secondary" href="<?= e(route('patient-view', ['id' => $patient['id']])) ?>">Detail</a>
                                 <a class="button-link secondary" href="<?= e(route('patient-form', ['id' => $patient['id']])) ?>">Ubah</a>
-                                <form method="post" class="inline">
+                                <?php
+                                $actionText = $patient['is_active'] ? 'menonaktifkan' : 'mengaktifkan';
+                                $confirmMessage = "Apakah Anda yakin ingin {$actionText} status layanan untuk " . $patient['nama_lengkap'] . "?";
+                                ?>
+                                <form method="post" class="inline" onsubmit="return confirm(<?= e(json_encode($confirmMessage)) ?>);">
                                     <input type="hidden" name="action" value="toggle_status">
                                     <input type="hidden" name="patient_id" value="<?= e((string) $patient['id']) ?>">
-                                    <button type="submit" class="warn"><?= e($patient['is_active'] ? 'Nonaktifkan' : 'Aktifkan') ?></button>
+                                    <button type="submit" class="warn" aria-label="<?= e(ucfirst($actionText) . ' status ' . $patient['nama_lengkap']) ?>">
+                                        <?= e($patient['is_active'] ? 'Nonaktifkan' : 'Aktifkan') ?>
+                                    </button>
                                 </form>
                             </div>
                         </td>

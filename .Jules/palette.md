@@ -1,0 +1,3 @@
+## 2026-05-18 - Safe Native Dialog Context Injection
+**Learning:** Destructive or state-changing actions (like deactivating a patient) are confusing without context in the confirmation dialog. However, injecting dynamic PHP variables (like patient names) into inline HTML event handlers (`onsubmit="return confirm('...');"`) requires careful escaping to prevent breaking the HTML attribute with double quotes or XSS.
+**Action:** Always combine `json_encode` with the application's HTML escaping function (e.g., `<?= e(json_encode($message)) ?>`) when generating dynamic JavaScript string literals inside HTML attributes. This ensures proper quotation and escaping of special characters within the context of both JS and HTML.
