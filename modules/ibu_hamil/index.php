@@ -82,7 +82,8 @@ return;
                             <div class="table-actions">
                                 <a class="button-link secondary" href="<?= e(route('patient-view', ['id' => $patient['id']])) ?>">Detail</a>
                                 <a class="button-link secondary" href="<?= e(route('patient-form', ['id' => $patient['id']])) ?>">Ubah</a>
-                                <form method="post" class="inline">
+                                <?php $confirmMessage = $patient['is_active'] ? 'Apakah Anda yakin ingin menonaktifkan data pasien ini?' : 'Apakah Anda yakin ingin mengaktifkan data pasien ini?'; ?>
+                                <form method="post" class="inline" onsubmit="return confirm('<?= e($confirmMessage) ?>');">
                                     <input type="hidden" name="action" value="toggle_status">
                                     <input type="hidden" name="patient_id" value="<?= e((string) $patient['id']) ?>">
                                     <button type="submit" class="warn"><?= e($patient['is_active'] ? 'Nonaktifkan' : 'Aktifkan') ?></button>
