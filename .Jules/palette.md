@@ -1,0 +1,3 @@
+## 2025-02-12 - Added Confirmation Dialog for Toggle Status Form
+**Learning:** Destructive or state-changing actions (like toggling status) that are submitted via a form immediately on click can cause accidental state changes. Escaping strings inside HTML attributes like `onsubmit` correctly in PHP requires a combination of `json_encode` (for JS string syntax) and `e()` (HTML entity escaping) to ensure safety against quotes breaking the attribute or XSS.
+**Action:** Always wrap state-changing or destructive forms in native `confirm` dialogs. To safely build dynamic message strings inside JavaScript inline handlers in PHP views, consistently use the pattern `return confirm(<?= e(json_encode('Message ' . $dynamicVar)) ?>);`.
